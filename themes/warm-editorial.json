@@ -1,0 +1,37 @@
+{
+  "id": "warm-editorial",
+  "name": "暖灰杂志编辑风（Warm Editorial）",
+  "palette": {
+    "bgCanvas": "#F4F1EA",
+    "bgGrid": "rgba(41, 37, 36, 0.045)",
+    "surfaceCard": "#FFFDF9",
+    "surfaceSubtle": "#EBE5DA",
+    "borderCard": "rgba(41, 37, 36, 0.12)",
+    "shadowCard": "0 16px 40px rgba(41, 37, 36, 0.08)",
+    "textPrimary": "#1C1917",
+    "textSecondary": "#44403C",
+    "textMuted": "#78716C",
+    "accentPrimary": "#C2410C",
+    "accentPositive": "#15803D",
+    "accentWarning": "#B45309",
+    "accentDanger": "#B91C1C",
+    "pillBg": "rgba(255, 253, 249, 0.9)",
+    "pillActiveBg": "#1C1917",
+    "pillActiveText": "#FFFDF9",
+    "subtitleBg": "rgba(28, 25, 23, 0.88)",
+    "subtitleText": "#FAF8F5",
+    "subtitleHighlight": "#FDBA74",
+    "pipRing": "#C2410C"
+  },
+  "typography": {
+    "fontFamilySans": "PingFang SC, Hiragino Sans GB, sans-serif",
+    "fontFamilyMono": "SF Mono, Menlo, monospace",
+    "titleWeight": 700,
+    "bodyWeight": 500
+  },
+  "radius": {
+    "card": 20,
+    "media": 16,
+    "pill": 999
+  }
+}

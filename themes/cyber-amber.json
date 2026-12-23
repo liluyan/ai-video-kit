@@ -1,0 +1,37 @@
+{
+  "id": "cyber-amber",
+  "name": "黑金硬核硬件风（Cyber Amber）",
+  "palette": {
+    "bgCanvas": "#0D0D0F",
+    "bgGrid": "rgba(245, 158, 11, 0.06)",
+    "surfaceCard": "#16161A",
+    "surfaceSubtle": "#222228",
+    "borderCard": "rgba(245, 158, 11, 0.24)",
+    "shadowCard": "0 20px 56px rgba(0, 0, 0, 0.55)",
+    "textPrimary": "#FAFAFA",
+    "textSecondary": "#D4D4D8",
+    "textMuted": "#A1A1AA",
+    "accentPrimary": "#F59E0B",
+    "accentPositive": "#10B981",
+    "accentWarning": "#FB923C",
+    "accentDanger": "#EF4444",
+    "pillBg": "rgba(22, 22, 26, 0.9)",
+    "pillActiveBg": "rgba(245, 158, 11, 0.2)",
+    "pillActiveText": "#FBBF24",
+    "subtitleBg": "rgba(13, 13, 15, 0.9)",
+    "subtitleText": "#FAFAFA",
+    "subtitleHighlight": "#FBBF24",
+    "pipRing": "#F59E0B"
+  },
+  "typography": {
+    "fontFamilySans": "PingFang SC, Hiragino Sans GB, sans-serif",
+    "fontFamilyMono": "SF Mono, Menlo, monospace",
+    "titleWeight": 700,
+    "bodyWeight": 500
+  },
+  "radius": {
+    "card": 22,
+    "media": 18,
+    "pill": 999
+  }
+}

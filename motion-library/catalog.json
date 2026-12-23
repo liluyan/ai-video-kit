@@ -1,0 +1,162 @@
+{
+  "version": "1.0.0",
+  "description": "可复用 Remotion 动效、版式组件与本机视频制作 Skill 索引。",
+  "components": [
+    {
+      "id": "center_hero",
+      "name": "居中大屏半身口播",
+      "useCase": "开场钩子、情绪转折、金句强调、结尾下期预告",
+      "motion": "1.0 -> 1.06 轻微缓推 + 标题弹入"
+    },
+    {
+      "id": "left_card",
+      "name": "左侧竖框半身 + 右侧主内容卡",
+      "useCase": "分步拆解、功能讲解、单项演示",
+      "motion": "卡片 12px 上浮淡入 + 高亮框聚焦"
+    },
+    {
+      "id": "pip_circle",
+      "name": "全屏大视觉卡 + 右下角圆形 PiP 头像/声波徽章",
+      "useCase": "双栏对比、终端代码、架构图、账单流水、波形细节",
+      "motion": "圆形头像带主题色发光环；纯旁白段可切为动态声波头像徽章"
+    },
+    {
+      "id": "split_video_compare",
+      "name": "双画框左右实测对比（A vs B）",
+      "useCase": "真人原画 vs 数字人、原录 vs 剪后、模型横评",
+      "motion": "顶部红/绿/蓝标签贴纸 + 实时费用/时长计数器"
+    },
+    {
+      "id": "bill_spotlight",
+      "name": "真实账单截图放大 + 费用拆解条",
+      "useCase": "算力成本拆解、真实消费流水核验",
+      "motion": "白底流水图平滑推近 + 高亮标出核心扣费行与单价折算"
+    },
+    {
+      "id": "cta_twist_card",
+      "name": "高光引流 + 彩蛋揭秘卡",
+      "useCase": "评论区关键词领取 + 下期预告反转钩子",
+      "motion": "徽章弹出 + 声波波形反转揭秘动效"
+    }
+  ],
+  "skills": [
+    {
+      "id": "hyperframes",
+      "revision": "29ba3cc4a3921cc6ede702d7eacaf81a1a64eaaa",
+      "usage": "视觉策划与最终分镜，定义 A-roll、B-roll、重点字卡、动效与留白。",
+      "source": "https://github.com/heygen-com/hyperframes",
+      "installPath": "~/.agents/skills/hyperframes",
+      "skillFile": "~/.agents/skills/hyperframes/SKILL.md",
+      "installedSkills": [
+        {
+          "name": "hyperframes",
+          "path": "~/.agents/skills/hyperframes"
+        },
+        {
+          "name": "hyperframes-cli",
+          "path": "~/.agents/skills/hyperframes-cli"
+        },
+        {
+          "name": "hyperframes-registry",
+          "path": "~/.agents/skills/hyperframes-registry"
+        },
+        {
+          "name": "media-use",
+          "path": "~/.agents/skills/media-use"
+        },
+        {
+          "name": "reverse-any-video",
+          "path": "~/.agents/skills/reverse-any-video"
+        },
+        {
+          "name": "style-sampling",
+          "path": "~/.agents/skills/style-sampling"
+        }
+      ]
+    },
+    {
+      "id": "remotion",
+      "revision": "2d814248b8204fd4ee081ec67a8d334f020a3b88",
+      "usage": "Remotion 官方 Agent Skills，处理 SRT 字幕对齐、60fps 时间轴、Studio 可视化参数编辑与渲染。",
+      "source": "https://github.com/remotion-dev/skills",
+      "installPath": "~/.agents/skills/remotion-best-practices",
+      "skillFile": "~/.agents/skills/remotion-best-practices/SKILL.md",
+      "installedSkills": [
+        {
+          "name": "remotion-best-practices",
+          "path": "~/.agents/skills/remotion-best-practices"
+        },
+        {
+          "name": "remotion-captions",
+          "path": "~/.agents/skills/remotion-captions"
+        },
+        {
+          "name": "remotion-create",
+          "path": "~/.agents/skills/remotion-create"
+        },
+        {
+          "name": "remotion-docs",
+          "path": "~/.agents/skills/remotion-docs"
+        },
+        {
+          "name": "remotion-elements",
+          "path": "~/.agents/skills/remotion-elements"
+        },
+        {
+          "name": "remotion-interactivity",
+          "path": "~/.agents/skills/remotion-interactivity"
+        },
+        {
+          "name": "remotion-license",
+          "path": "~/.agents/skills/remotion-license"
+        },
+        {
+          "name": "remotion-maps",
+          "path": "~/.agents/skills/remotion-maps"
+        },
+        {
+          "name": "remotion-markup",
+          "path": "~/.agents/skills/remotion-markup"
+        },
+        {
+          "name": "remotion-multimedia",
+          "path": "~/.agents/skills/remotion-multimedia"
+        },
+        {
+          "name": "remotion-render",
+          "path": "~/.agents/skills/remotion-render"
+        },
+        {
+          "name": "remotion-saas",
+          "path": "~/.agents/skills/remotion-saas"
+        },
+        {
+          "name": "remotion-studio",
+          "path": "~/.agents/skills/remotion-studio"
+        },
+        {
+          "name": "remotion-upgrade",
+          "path": "~/.agents/skills/remotion-upgrade"
+        }
+      ]
+    },
+    {
+      "id": "video-talkcraft",
+      "revision": "60ddf8da235a8746b00100b4922f84ce594ea64d",
+      "usage": "从分类索引查找口播动效配方，复用真实 Remotion TSX、相机运动和转场。",
+      "recipeCount": 108,
+      "recipeIndex": "~/.agents/skills/video-talkcraft/references/taxonomy.md",
+      "recipeSourceDir": "~/.agents/skills/video-talkcraft/template/cards",
+      "galleryUrl": "https://vincentwei1021.github.io/video-talkcraft/",
+      "source": "https://github.com/Vincentwei1021/video-talkcraft",
+      "installPath": "~/.agents/skills/video-talkcraft",
+      "skillFile": "~/.agents/skills/video-talkcraft/SKILL.md",
+      "installedSkills": [
+        {
+          "name": "video-talkcraft",
+          "path": "~/.agents/skills/video-talkcraft"
+        }
+      ]
+    }
+  ]
+}

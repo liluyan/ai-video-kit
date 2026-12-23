@@ -1,0 +1,9 @@
+.DS_Store
+node_modules/
+UPGRADE_V2_REPORT.md
+codex_upgrade_last_msg.md
+_upgrade_brief.md
+*.log
+*.mp4
+*.wav
+*.mp3

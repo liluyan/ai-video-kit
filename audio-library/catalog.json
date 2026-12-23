@@ -1,0 +1,23 @@
+{
+  "version": "1.0.0",
+  "description": "无版权合成音效、氛围 BGM 规范与原创音色配方索引（不含个人隐私原声）。",
+  "loudnessTarget": "-14.0 LUFS",
+  "sfx": [
+    { "id": "whoosh", "usage": "大版式转场", "levelDb": "-19dB" },
+    { "id": "pop", "usage": "卡片/标签弹出", "levelDb": "-18dB" },
+    { "id": "click", "usage": "数据高亮/开关切换", "levelDb": "-20dB" },
+    { "id": "chime", "usage": "A/B 对比切入与高光彩蛋揭秘", "levelDb": "-18dB" }
+  ],
+  "bgm": [
+    { "id": "clean-lab-ambient", "mood": "明亮克制、极简实验室电子脉冲", "levelDb": "-26dB", "duckingDb": "-10dB" },
+    { "id": "dark-geek-pad", "mood": "低沉柔和科技氛围垫底", "levelDb": "-26dB", "duckingDb": "-12dB" }
+  ],
+  "voiceRecipes": [
+    {
+      "id": "ai-female-host",
+      "engine": "Qwen3-TTS-VoiceDesign",
+      "file": "voice-recipes/ai-female-host.json",
+      "notes": "零版权原创温润邻家女主播音色，第 3 期 AI 女主播实测使用"
+    }
+  ]
+}

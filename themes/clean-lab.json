@@ -1,0 +1,37 @@
+{
+  "id": "clean-lab",
+  "name": "浅色苹果实验室（Clean Lab）",
+  "palette": {
+    "bgCanvas": "#F5F7FA",
+    "bgGrid": "rgba(15, 23, 42, 0.045)",
+    "surfaceCard": "#FFFFFF",
+    "surfaceSubtle": "#EEF2F6",
+    "borderCard": "rgba(15, 23, 42, 0.09)",
+    "shadowCard": "0 18px 48px rgba(15, 23, 42, 0.08)",
+    "textPrimary": "#0F172A",
+    "textSecondary": "#475569",
+    "textMuted": "#64748B",
+    "accentPrimary": "#2563EB",
+    "accentPositive": "#059669",
+    "accentWarning": "#D97706",
+    "accentDanger": "#DC2626",
+    "pillBg": "rgba(255, 255, 255, 0.88)",
+    "pillActiveBg": "#0F172A",
+    "pillActiveText": "#FFFFFF",
+    "subtitleBg": "rgba(15, 23, 42, 0.86)",
+    "subtitleText": "#F8FAFC",
+    "subtitleHighlight": "#60A5FA",
+    "pipRing": "#2563EB"
+  },
+  "typography": {
+    "fontFamilySans": "PingFang SC, Hiragino Sans GB, SF Pro Display, sans-serif",
+    "fontFamilyMono": "SF Mono, Menlo, monospace",
+    "titleWeight": 700,
+    "bodyWeight": 500
+  },
+  "radius": {
+    "card": 24,
+    "media": 20,
+    "pill": 999
+  }
+}

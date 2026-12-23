@@ -1,0 +1,122 @@
+{
+  "version": "1.0.0",
+  "description": "AI Video Kit 视觉主题皮肤索引，供导演与 Remotion 渲染器一键换肤。",
+  "themes": [
+    {
+      "id": "dark-geek",
+      "name": "深色极客",
+      "file": "dark-geek.json",
+      "mood": "冷静、硬核、代码感",
+      "bestFor": [
+        "软件配置教程",
+        "代码/终端演示",
+        "Skill/工具拆解"
+      ],
+      "usedIn": [
+        "EP.01",
+        "EP.02"
+      ]
+    },
+    {
+      "id": "clean-lab",
+      "name": "浅色苹果实验室",
+      "file": "clean-lab.json",
+      "mood": "清爽、高级、客观实测感",
+      "bestFor": [
+        "横评实测",
+        "账单与数据拆解",
+        "白底网页/账单截图展示"
+      ],
+      "usedIn": [
+        "EP.03"
+      ]
+    },
+    {
+      "id": "warm-editorial",
+      "name": "暖灰杂志编辑风",
+      "file": "warm-editorial.json",
+      "mood": "克制、人文、深度思考",
+      "bestFor": [
+        "阶段复盘",
+        "方法论分享",
+        "观点类长口播"
+      ],
+      "usedIn": []
+    },
+    {
+      "id": "cyber-amber",
+      "name": "黑金硬核硬件风",
+      "file": "cyber-amber.json",
+      "mood": "力量感、算力、工业设计",
+      "bestFor": [
+        "显卡/本地部署",
+        "云 GPU 调度",
+        "AI 短剧算力复盘"
+      ],
+      "usedIn": []
+    }
+  ],
+  "motionStylesFile": "motion-styles-10.json",
+  "motionStyles": [
+    {
+      "id": "isometric-25d",
+      "nameZh": "等轴 2.5D",
+      "nameEn": "ISOMETRIC",
+      "summary": "用逐格升起的等轴体块呈现架构、空间与流程。"
+    },
+    {
+      "id": "flat-vector",
+      "nameZh": "扁平矢量",
+      "nameEn": "FLAT VECTOR",
+      "summary": "用纯色几何和连续形变解释单一概念。"
+    },
+    {
+      "id": "frame-by-frame",
+      "nameZh": "逐帧手绘",
+      "nameEn": "FRAME BY FRAME",
+      "summary": "用手绘沸腾线条和漫画动作表达趣味与冲击。"
+    },
+    {
+      "id": "line-art",
+      "nameZh": "线条动画",
+      "nameEn": "LINE ART",
+      "summary": "用一根金线连续勾勒故事，收尾以点金定版。"
+    },
+    {
+      "id": "shape-morph",
+      "nameZh": "形变动画",
+      "nameEn": "SHAPE MORPH",
+      "summary": "让一个剪影在强拍上变成新轮廓。"
+    },
+    {
+      "id": "sticker-explainer",
+      "nameZh": "贴纸风科普",
+      "nameEn": "STICKER EXPLAINER",
+      "summary": "在一张大画布上用贴纸、地图和数据做导览。"
+    },
+    {
+      "id": "cyberpunk-hud",
+      "nameZh": "赛博朋克 HUD",
+      "nameEn": "CYBERPUNK HUD · FUI",
+      "summary": "围绕线框地球构建扫描、搜索与锁定界面。"
+    },
+    {
+      "id": "collage-cutout",
+      "nameZh": "拼贴剪贴",
+      "nameEn": "COLLAGE · CUT-OUT",
+      "summary": "用旧报、撕纸和错位字块制造手摆节奏。"
+    },
+    {
+      "id": "aurora-glass",
+      "nameZh": "弥散玻璃",
+      "nameEn": "AURORA · GLASSMORPHISM",
+      "summary": "以缓流极光和少量磨砂卡片承载轻量信息。"
+    },
+    {
+      "id": "synthwave-vhs",
+      "nameZh": "复古 Synthwave",
+      "nameEn": "80s SYNTHWAVE · VHS",
+      "summary": "向霓虹地平线持续推进，叠加模拟磁带质感。"
+    }
+  ]
+}

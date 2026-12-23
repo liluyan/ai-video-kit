@@ -1,0 +1,37 @@
+{
+  "id": "dark-geek",
+  "name": "深色极客（Dark Geek）",
+  "palette": {
+    "bgCanvas": "#0B0F17",
+    "bgGrid": "rgba(148, 163, 184, 0.07)",
+    "surfaceCard": "rgba(15, 23, 36, 0.88)",
+    "surfaceSubtle": "rgba(30, 41, 59, 0.65)",
+    "borderCard": "rgba(56, 189, 248, 0.18)",
+    "shadowCard": "0 20px 50px rgba(0, 0, 0, 0.45)",
+    "textPrimary": "#F8FAFC",
+    "textSecondary": "#CBD5E1",
+    "textMuted": "#94A3B8",
+    "accentPrimary": "#38BDF8",
+    "accentPositive": "#34D399",
+    "accentWarning": "#FBBF24",
+    "accentDanger": "#F87171",
+    "pillBg": "rgba(15, 23, 36, 0.85)",
+    "pillActiveBg": "rgba(52, 211, 153, 0.18)",
+    "pillActiveText": "#34D399",
+    "subtitleBg": "rgba(11, 15, 23, 0.88)",
+    "subtitleText": "#F8FAFC",
+    "subtitleHighlight": "#34D399",
+    "pipRing": "#34D399"
+  },
+  "typography": {
+    "fontFamilySans": "PingFang SC, Hiragino Sans GB, SF Pro Display, sans-serif",
+    "fontFamilyMono": "SF Mono, Menlo, monospace",
+    "titleWeight": 700,
+    "bodyWeight": 500
+  },
+  "radius": {
+    "card": 24,
+    "media": 20,
+    "pill": 999
+  }
+}

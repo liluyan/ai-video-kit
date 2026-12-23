@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Video Kit · 主题皮肤与动效风格预览库</title>
+  <style>
+    :root {
+      --bg: #080b12;
+      --surface: rgba(17, 24, 39, 0.72);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #7fe8ff;
+      --violet: #5a2bff;
+      --pink: #ff4fd8;
+      --amber: #f59e0b;
+      --font: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "SF Mono", "JetBrains Mono", Menlo, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background:
+        radial-gradient(900px 520px at 14% -5%, rgba(90, 43, 255, 0.24), transparent 60%),
+        radial-gradient(800px 460px at 88% 8%, rgba(47, 107, 255, 0.18), transparent 60%),
+        radial-gradient(640px 420px at 50% 95%, rgba(255, 79, 216, 0.08), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
+
+    /* Top Nav */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(20px);
+      background: rgba(8, 11, 18, 0.74);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; letter-spacing: 0.01em; }
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), var(--pink));
+      box-shadow: 0 0 14px rgba(127, 232, 255, 0.7);
+    }
+    nav { display: flex; align-items: center; gap: 18px; font-size: 14px; color: var(--muted); }
+    nav a { color: var(--muted); transition: color .2s; }
+    nav a:hover { color: var(--text); }
+
+    /* Hero */
+    .hero { padding: 72px 0 44px; text-align: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px; font-size: 12px;
+      border: 1px solid rgba(127, 232, 255, 0.28);
+      background: rgba(127, 232, 255, 0.08); color: var(--cyan);
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 54px); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em;
+      background: linear-gradient(92deg, #fff 0%, #c8e7ff 55%, #7fe8ff 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      margin-bottom: 14px;
+    }
+    .hero p { max-width: 720px; margin: 0 auto 28px; color: var(--muted); font-size: 16px; }
+    .hero-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 12px; font-size: 14px; font-weight: 600;
+      border: 1px solid var(--border); background: rgba(255,255,255,0.05); color: var(--text);
+      cursor: pointer; transition: transform .18s, border-color .18s, background .18s;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: rgba(127, 232, 255, 0.45); background: rgba(255,255,255,0.09); }
+    .btn-primary {
+      background: linear-gradient(135deg, #2f6bff, #5a2bff);
+      border-color: rgba(127, 232, 255, 0.35);
+    }
+
+    /* Sections */
+    section { padding: 44px 0; }
+    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+    .sec-head h2 { font-size: 26px; font-weight: 700; }
+    .sec-head p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; cursor: pointer;
+      border: 1px solid var(--border); background: rgba(255,255,255,0.03); color: var(--muted);
+      transition: all .18s;
+    }
+    .chip.active, .chip:hover { color: var(--text); border-color: rgba(127, 232, 255, 0.5); background: rgba(127, 232, 255, 0.12); }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
+    @media (max-width: 520px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; overflow: hidden;
+      backdrop-filter: blur(18px);
+      display: flex; flex-direction: column;
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(127, 232, 255, 0.36);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.38);
+    }
+    .stage {
+      position: relative; aspect-ratio: 16 / 9; width: 100%; overflow: hidden;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .card-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .card-title { font-size: 17px; font-weight: 700; }
+    .card-sub { font-family: var(--mono); font-size: 11px; color: var(--cyan); opacity: .9; }
+    .badge {
+      padding: 3px 9px; border-radius: 999px; font-size: 11px; font-family: var(--mono);
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); color: #e2e8f0;
+      white-space: nowrap;
+    }
+    .card-desc { font-size: 13px; color: var(--muted); flex: 1; }
+    .swatches { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .swatch {
+      width: 20px; height: 20px; border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.22); position: relative;
+    }
+    .card-actions { display: flex; gap: 8px; margin-top: 4px; }
+    .btn-sm {
+      flex: 1; padding: 7px 10px; border-radius: 10px; font-size: 12px; font-weight: 600;
+      border: 1px solid var(--border); background: rgba(255,255,255,0.04); color: var(--text);
+      cursor: pointer; transition: all .18s; text-align: center;
+    }
+    .btn-sm:hover { border-color: rgba(127, 232, 255, 0.5); background: rgba(127, 232, 255, 0.12); }
+
+    /* Base Theme Mini Frames */
+    .theme-frame {
+      width: 100%; height: 100%; padding: 20px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: relative;
+    }
+    .tf-grid {
+      position: absolute; inset: 0;
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+    .tf-pills { display: flex; gap: 6px; position: relative; z-index: 1; }
+    .tf-pill {
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
+    }
+    .tf-main {
+      position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; align-items: center;
+    }
+    .tf-card {
+      padding: 14px 16px; border-radius: 14px;
+    }
+    .tf-kicker { font-size: 10px; font-weight: 700; letter-spacing: .04em; margin-bottom: 4px; }
+    .tf-h { font-size: 18px; font-weight: 800; line-height: 1.25; }
+    .tf-p { font-size: 11px; margin-top: 6px; opacity: .82; }
+    .tf-bars { display: flex; gap: 4px; align-items: flex-end; height: 48px; }
+    .tf-bars span { flex: 1; border-radius: 3px; }
+    .tf-sub {
+      position: relative; z-index: 1; margin: 0 auto;
+      padding: 5px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    }
+
+    /* Live Motion Style Animations */
+    @keyframes floatSoft { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+    @keyframes auroraMove {
+      0% { transform: translate(-8%,-6%) scale(1); }
+      50% { transform: translate(8%,6%) scale(1.12); }
+      100% { transform: translate(-8%,-6%) scale(1); }
+    }
+    @keyframes isoRise {
+      0%, 100% { transform: translateY(6px); opacity: .78; }
+      50% { transform: translateY(-8px); opacity: 1; }
+    }
+    @keyframes flatSlide {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.14) rotate(90deg); }
+    }
+    @keyframes drawLine {
+      0% { stroke-dashoffset: 380; }
+      55%, 85% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -380; }
+    }
+    @keyframes morphPulse {
+      0%, 100% { border-radius: 50%; transform: scale(1); background: #ea422d; }
+      33% { border-radius: 18%; transform: scale(1.06) rotate(12deg); background: #f6b62b; }
+      66% { border-radius: 42% 58% 36% 64% / 55% 40% 60% 45%; transform: scale(0.95) rotate(-8deg); background: #2a45d8; }
+    }
+    @keyframes jitter12 {
+      0% { transform: translate(0,0) rotate(-1.5deg); }
+      25% { transform: translate(1.5px,-1px) rotate(1.2deg); }
+      50% { transform: translate(-1.2px,1.5px) rotate(-0.8deg); }
+      75% { transform: translate(1px,1px) rotate(1.6deg); }
+      100% { transform: translate(0,0) rotate(-1.5deg); }
+    }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes gridScroll { from { background-position: 0 0; } to { background-position: 0 36px; } }
+    @keyframes stickerPan {
+      0%, 100% { transform: translate(-10px, 2px) scale(1); }
+      50% { transform: translate(10px, -4px) scale(1.04); }
+    }
+    @keyframes scanLine {
+      0% { top: -10%; } 100% { top: 110%; }
+    }
+
+    /* Style Stage specific */
+    .st-iso {
+      background: #1a2138; display: flex; align-items: center; justify-content: center; gap: 14px;
+      perspective: 700px;
+    }
+    .iso-blk {
+      width: 46px; height: 46px; background: linear-gradient(135deg, #2fb8ff, #ff477e);
+      transform: rotateX(55deg) rotateZ(45deg);
+      box-shadow: -8px 8px 0 #13182a, -16px 16px 26px rgba(47,184,255,.25);
+      animation: isoRise 2.4s cubic-bezier(.4,0,.2,1) infinite;
+    }
+    .iso-blk:nth-child(2) { height: 74px; background: linear-gradient(135deg, #ffb703, #ff477e); animation-delay: .25s; }
+    .iso-blk:nth-child(3) { height: 58px; background: linear-gradient(135deg, #2fb8ff, #0b1020); animation-delay: .5s; }
+
+    .st-flat { background: #1e2330; display: flex; align-items: center; justify-content: center; gap: 22px; }
+    .flat-c { width: 64px; height: 64px; border-radius: 50%; background: #ff5e5b; animation: flatSlide 2.6s ease-in-out infinite; }
+    .flat-s { width: 58px; height: 58px; border-radius: 12px; background: #00d2a0; animation: floatSoft 2.2s ease-in-out infinite; }
+    .flat-t { width: 0; height: 0; border-left: 34px solid transparent; border-right: 34px solid transparent; border-bottom: 60px solid #f7b801; animation: floatSoft 2.4s ease-in-out infinite reverse; }
+
+    .st-hand {
+      background: #14121d; display: flex; align-items: center; justify-content: center; gap: 14px;
+    }
+    .hand-chip {
+      padding: 12px 18px; border-radius: 14px; font-weight: 900; font-size: 24px;
+      background: #ffd43b; color: #14121d; border: 4px solid #fff8ee;
+      box-shadow: 6px 6px 0 #ff3b5c;
+      animation: jitter12 0.42s steps(1, end) infinite;
+    }
+    .hand-star {
+      padding: 8px 12px; font-size: 16px; font-weight: 900; color: #fff8ee;
+      background: #3be8ff; color: #14121d; border: 3px solid #fff8ee;
+      animation: jitter12 0.42s steps(1, end) infinite reverse;
+    }
+
+    .st-line { background: #0b0c10; display: flex; align-items: center; justify-content: center; }
+    .st-line svg path {
+      stroke: #e8c97a; stroke-width: 2.2; fill: none;
+      stroke-dasharray: 380; animation: drawLine 3.6s ease-in-out infinite;
+    }
+
+    .st-morph { background: #fbf7ef; display: flex; align-items: center; justify-content: center; }
+    .morph-blob { width: 92px; height: 92px; animation: morphPulse 3.6s cubic-bezier(.4,0,.2,1) infinite; }
+
+    .st-sticker { background: #f2f3f5; display: flex; align-items: center; justify-content: center; }
+    .stk-wrap { display: flex; align-items: center; gap: 14px; animation: stickerPan 3.6s ease-in-out infinite; }
+    .stk {
+      background: #23262e; color: #fff; font-weight: 800; font-size: 15px;
+      padding: 12px 16px; border-radius: 16px; border: 6px solid #fff;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+    }
+    .stk-accent { background: #ff4b2b; font-size: 20px; }
+
+    .st-hud {
+      background: #03080d; display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .hud-ring {
+      width: 118px; height: 118px; border-radius: 50%;
+      border: 1.5px solid rgba(63, 224, 255, 0.7);
+      position: relative; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 28px rgba(63, 224, 255, 0.25), inset 0 0 22px rgba(63, 224, 255, 0.16);
+      animation: spinSlow 9s linear infinite;
+    }
+    .hud-ring::before {
+      content: ""; position: absolute; inset: 12px; border-radius: 50%;
+      border: 1px dashed rgba(63, 224, 255, 0.65);
+    }
+    .hud-label { font-family: var(--mono); font-size: 11px; color: #3fe0ff; letter-spacing: .08em; }
+    .hud-scan {
+      position: absolute; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, #ff572d, transparent);
+      animation: scanLine 2.4s linear infinite;
+    }
+
+    .st-collage {
+      background:
+        repeating-linear-gradient(45deg, rgba(24,22,22,0.04) 0 4px, transparent 4px 8px),
+        #c6a477;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .col-w {
+      padding: 8px 12px; font-weight: 900; font-size: 20px;
+      background: #fbf8f0; color: #181616; border: 3px solid #fbf8f0;
+      box-shadow: 4px 6px 0 rgba(24,22,22,.28);
+      animation: jitter12 0.42s steps(1, end) infinite;
+    }
+    .col-w:nth-child(2) { background: #e0322a; color: #fbf8f0; animation-delay: .12s; }
+    .col-w:nth-child(3) { background: #ffd23a; color: #181616; animation-delay: .22s; }
+
+    .st-aurora { background: #0a0c1f; display: flex; align-items: center; justify-content: center; }
+    .aur-blob1, .aur-blob2 {
+      position: absolute; width: 190px; height: 190px; border-radius: 50%; filter: blur(42px); opacity: .78;
+      animation: auroraMove 8s ease-in-out infinite;
+    }
+    .aur-blob1 { background: #5a2bff; left: 10%; top: -15%; }
+    .aur-blob2 { background: #2f6bff; right: 8%; bottom: -18%; animation-delay: -3s; }
+    .aur-card {
+      position: relative; z-index: 2; padding: 16px 26px; border-radius: 24px;
+      background: rgba(255,255,255,0.09); backdrop-filter: blur(28px);
+      border: 1px solid rgba(255,255,255,0.3);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 18px 40px rgba(0,0,0,0.32);
+      text-align: center; animation: floatSoft 3.8s ease-in-out infinite;
+    }
+    .aur-card b { display: block; font-size: 16px; color: #fff; }
+    .aur-card span { font-size: 11px; color: #7fe8ff; }
+
+    .st-synth {
+      background: linear-gradient(180deg, #160722 0%, #231034 55%, #12061c 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    }
+    .synth-sun {
+      width: 96px; height: 96px; border-radius: 50%; margin-bottom: -36px;
+      background: repeating-linear-gradient(180deg, #ffd84a 0 12px, #ff3da8 12px 18px, transparent 18px 21px);
+      box-shadow: 0 0 34px rgba(255, 61, 168, 0.55);
+    }
+    .synth-grid {
+      width: 150%; height: 48%;
+      background-image:
+        linear-gradient(to right, rgba(79,243,255,0.5) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,61,168,0.55) 1px, transparent 1px);
+      background-size: 36px 36px;
+      transform: perspective(180px) rotateX(62deg);
+      animation: gridScroll 1.2s linear infinite;
+    }
+
+    /* Real Showcase */
+    .showcase-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* Toast */
+    .toast {
+      position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(20px);
+      background: rgba(15, 23, 42, 0.94); border: 1px solid rgba(127, 232, 255, 0.45);
+      color: var(--cyan); padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: all .22s ease; z-index: 90;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.45);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 34px 0 48px; margin-top: 40px;
+      color: var(--muted); font-size: 13px; text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="brand-dot"></span> AI Video Kit</div>
+      <nav>
+        <a href="#themes">4 套基础皮肤</a>
+        <a href="#motions">10 套动效风格</a>
+        <a href="#showcase">成片实拍</a>
+        <a href="https://github.com/liluyan/ai-video-kit" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">OPEN SOURCE · 60FPS · REMOTION / HYPERFRAMES</div>
+      <h1>AI 视频剪辑风格预览库</h1>
+      <p>
+        面向 AI 科技博主的开源可复用资产库：点击复制任意 <strong>Theme ID</strong> 或 <strong>motionStyleId</strong>，
+        直接贴进 <code>director_brief.md</code> 即可一键换肤。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#motions">浏览 10 套实时动效</a>
+        <a class="btn" href="#themes">对比 4 套基础皮肤</a>
+        <button class="btn" onclick="copyText('https://github.com/liluyan/ai-video-kit','已复制仓库地址')">复制仓库链接</button>
+      </div>
+    </section>
+
+    <section id="themes">
+      <div class="sec-head">
+        <div>
+          <h2>4 套基础视觉皮肤（Themes）</h2>
+          <p>整期视频的底色、网格、卡片圆角、字幕高亮与强调色规范，对应 <code>themes/*.json</code></p>
+        </div>
+      </div>
+      <div class="grid-2" id="themeGrid"></div>
+    </section>
+
+    <section id="motions">
+      <div class="sec-head">
+        <div>
+          <h2>10 套程序化动效风格（Motion Styles）</h2>
+          <p>实时动态预览，涵盖 60fps 连续缓动与 12fps 手绘/拼贴抽帧，对应 <code>themes/motion-styles-10.json</code></p>
+        </div>
+        <div class="filters">
+          <button class="chip active" data-filter="all">全部 (10)</button>
+          <button class="chip" data-filter="60">60fps 丝滑</button>
+          <button class="chip" data-filter="12">12fps 抽帧</button>
+          <button class="chip" data-filter="tech">科技/极客</button>
+        </div>
+      </div>
+      <div class="grid-3" id="motionGrid"></div>
+    </section>
+
+    <section id="showcase">
+      <div class="sec-head">
+        <div>
+          <h2>实拍成片截图对照（Aurora Glass · 60fps）</h2>
+          <p>基于本套件 2.0 导演规范渲染的 1920×1080 真实成片关键帧</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="stage"><img class="showcase-img" src="./assets/ep04-code-terminal.png" alt="代码终端动效" /></div>
+          <div class="card-body">
+            <div class="card-title">真实代码终端 + 3 步流程</div>
+            <p class="card-desc">逐行走读高亮 + Mac/Windows 跨平台玻璃胶囊，零角标水印。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="stage"><img class="showcase-img" src="./assets/ep04-audio-ab.png" alt="A/B 波形实测对比" /></div>
+          <div class="card-body">
+            <div class="card-title">A/B 原速波形实测对比</div>
+            <p class="card-desc">真实 PCM 振幅柱状图 + 景深焦点移交，播放时 BGM 自动压低。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="stage"><img class="showcase-img" src="./assets/ep04-voice-design.png" alt="VoiceDesign 声波球" /></div>
+          <div class="card-body">
+            <div class="card-title">打字机扫光 + 极光声波球</div>
+            <p class="card-desc">口播重音触发扫光高亮，振幅驱动球体波形连续呼吸。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      AI Video Kit · 开源视频导演与动效资产库（不含任何个人隐私素材） · Hosted on GitHub Pages
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">已复制</div>
+
+  <script>
+    const themes = [
+      {
+        id: "dark-geek",
+        name: "深色极客",
+        en: "Dark Geek",
+        mood: "冷静、硬核、代码感",
+        bestFor: "软件配置教程 · 代码/终端演示 · Skill 拆解",
+        bg: "#0B0F17", grid: "rgba(148,163,184,0.09)", card: "rgba(15,23,36,0.92)",
+        border: "rgba(56,189,248,0.28)", text: "#F8FAFC", muted: "#94A3B8",
+        accent: "#38BDF8", pos: "#34D399", subBg: "rgba(11,15,23,0.9)", subHi: "#34D399",
+        swatches: ["#0B0F17", "#38BDF8", "#34D399", "#FBBF24", "#F87171"]
+      },
+      {
+        id: "clean-lab",
+        name: "浅色苹果实验室",
+        en: "Clean Lab",
+        mood: "清爽、高级、客观实测感",
+        bestFor: "横评实测 · 账单与数据拆解 · 白底截图展示",
+        bg: "#F5F7FA", grid: "rgba(15,23,42,0.06)", card: "#FFFFFF",
+        border: "rgba(15,23,42,0.12)", text: "#0F172A", muted: "#64748B",
+        accent: "#2563EB", pos: "#059669", subBg: "rgba(15,23,42,0.88)", subHi: "#60A5FA",
+        swatches: ["#F5F7FA", "#FFFFFF", "#2563EB", "#059669", "#D97706"]
+      },
+      {
+        id: "warm-editorial",
+        name: "暖灰杂志编辑风",
+        en: "Warm Editorial",
+        mood: "克制、人文、深度思考",
+        bestFor: "阶段复盘 · 方法论分享 · 观点类长口播",
+        bg: "#F4F1EA", grid: "rgba(41,37,36,0.06)", card: "#FFFDF9",
+        border: "rgba(41,37,36,0.14)", text: "#1C1917", muted: "#78716C",
+        accent: "#C2410C", pos: "#15803D", subBg: "rgba(28,25,23,0.9)", subHi: "#FDBA74",
+        swatches: ["#F4F1EA", "#FFFDF9", "#C2410C", "#15803D", "#B45309"]
+      },
+      {
+        id: "cyber-amber",
+        name: "黑金硬核硬件风",
+        en: "Cyber Amber",
+        mood: "力量感、算力、工业设计",
+        bestFor: "显卡/本地部署 · 云 GPU 调度 · 算力复盘",
+        bg: "#0D0D0F", grid: "rgba(245,158,11,0.08)", card: "#16161A",
+        border: "rgba(245,158,11,0.34)", text: "#FAFAFA", muted: "#A1A1AA",
+        accent: "#F59E0B", pos: "#10B981", subBg: "rgba(13,13,15,0.92)", subHi: "#FBBF24",
+        swatches: ["#0D0D0F", "#16161A", "#F59E0B", "#10B981", "#EF4444"]
+      }
+    ];
+
+    const motions = [
+      {
+        id: "isometric-25d", name: "等轴 2.5D", en: "ISOMETRIC", fps: "60", tags: ["60", "tech"],
+        summary: "用逐格升起的等轴体块呈现架构、空间与流程。",
+        swatches: ["#1A2138", "#2FB8FF", "#FF477E", "#FFB703"],
+        stage: `<div class="stage st-iso"><div class="iso-blk"></div><div class="iso-blk"></div><div class="iso-blk"></div></div>`
+      },
+      {
+        id: "flat-vector", name: "扁平矢量", en: "FLAT VECTOR", fps: "60", tags: ["60"],
+        summary: "用纯色几何和连续形变解释单一概念。",
+        swatches: ["#1E2330", "#FF5E5B", "#00D2A0", "#F7B801"],
+        stage: `<div class="stage st-flat"><div class="flat-c"></div><div class="flat-s"></div><div class="flat-t"></div></div>`
+      },
+      {
+        id: "frame-by-frame", name: "逐帧手绘", en: "FRAME BY FRAME", fps: "12", tags: ["12"],
+        summary: "12fps 沸腾线条和漫画冲击，60fps 母版每张停 5 帧。",
+        swatches: ["#14121D", "#FFD43B", "#FF3B5C", "#3BE8FF"],
+        stage: `<div class="stage st-hand"><div class="hand-chip">BOOM!</div><div class="hand-star">12 FPS</div></div>`
+      },
+      {
+        id: "line-art", name: "线条动画", en: "LINE ART", fps: "60", tags: ["60"],
+        summary: "用一根金线连续勾勒故事，收尾以点金定版。",
+        swatches: ["#0B0C10", "#E8C97A", "#2C2E35"],
+        stage: `<div class="stage st-line"><svg viewBox="0 0 320 140" width="90%" height="90%"><path d="M20,95 C70,20 120,125 170,60 C210,10 250,110 300,45" stroke-linecap="round"/></svg></div>`
+      },
+      {
+        id: "shape-morph", name: "形变动画", en: "SHAPE MORPH", fps: "60", tags: ["60"],
+        summary: "让一个实色剪影在强拍上流畅变成新轮廓。",
+        swatches: ["#FBF7EF", "#EA422D", "#F6B62B", "#2A45D8"],
+        stage: `<div class="stage st-morph"><div class="morph-blob"></div></div>`
+      },
+      {
+        id: "sticker-explainer", name: "贴纸风科普", en: "STICKER EXPLAINER", fps: "60", tags: ["60"],
+        summary: "浅灰大画布 + 6–8px 白描边贴纸与连续运镜导览。",
+        swatches: ["#F2F3F5", "#23262E", "#FF4B2B", "#FFFFFF"],
+        stage: `<div class="stage st-sticker"><div class="stk-wrap"><div class="stk">01 原理</div><div class="stk stk-accent">10s 克隆</div><div class="stk">¥0</div></div></div>`
+      },
+      {
+        id: "cyberpunk-hud", name: "赛博朋克 HUD", en: "CYBERPUNK HUD · FUI", fps: "60", tags: ["60", "tech"],
+        summary: "深青黑底线框扫描、搜索与锁定界面，配细线发光。",
+        swatches: ["#03080D", "#3FE0FF", "#FF572D"],
+        stage: `<div class="stage st-hud"><div class="hud-scan"></div><div class="hud-ring"><span class="hud-label">LOCKED</span></div></div>`
+      },
+      {
+        id: "collage-cutout", name: "拼贴剪贴", en: "COLLAGE · CUT-OUT", fps: "12", tags: ["12"],
+        summary: "牛皮纸、撕纸白边与 12fps 错位字块手摆节奏。",
+        swatches: ["#C6A477", "#E0322A", "#FFD23A", "#FBF8F0"],
+        stage: `<div class="stage st-collage"><div class="col-w">CUT</div><div class="col-w">OUT</div><div class="col-w">12P</div></div>`
+      },
+      {
+        id: "aurora-glass", name: "弥散玻璃", en: "AURORA · GLASSMORPHISM", fps: "60", tags: ["60", "tech"],
+        summary: "缓流极光渐变 + 32px 磨砂玻璃卡 + 轻悬浮视差。",
+        swatches: ["#5A2BFF", "#2F6BFF", "#7FE8FF", "#FF4FD8"],
+        stage: `<div class="stage st-aurora"><div class="aur-blob1"></div><div class="aur-blob2"></div><div class="aur-card"><b>Aurora Glass</b><span>60fps · 磨砂通透</span></div></div>`
+      },
+      {
+        id: "synthwave-vhs", name: "复古 Synthwave", en: "80s SYNTHWAVE · VHS", fps: "60", tags: ["60", "tech"],
+        summary: "紫黑星空、粉青透视滚动网格、条纹落日与 VHS 扫描线。",
+        swatches: ["#231034", "#FF3DA8", "#4FF3FF", "#FFD84A"],
+        stage: `<div class="stage st-synth"><div class="synth-sun"></div><div class="synth-grid"></div></div>`
+      }
+    ];
+
+    function renderThemes() {
+      const grid = document.getElementById("themeGrid");
+      grid.innerHTML = themes.map(t => `
+        <article class="card">
+          <div class="stage">
+            <div class="theme-frame" style="background:${t.bg};color:${t.text};">
+              <div class="tf-grid" style="background-image:linear-gradient(${t.grid} 1px,transparent 1px),linear-gradient(90deg,${t.grid} 1px,transparent 1px);"></div>
+              <div class="tf-pills">
+                <span class="tf-pill" style="background:${t.accent};color:${t.id==='clean-lab'||t.id==='warm-editorial'?'#fff':'#0b0f17'}">01 核心拆解</span>
+                <span class="tf-pill" style="background:${t.card};border:1px solid ${t.border};color:${t.muted}">02 实测对比</span>
+              </div>
+              <div class="tf-main">
+                <div class="tf-card" style="background:${t.card};border:1px solid ${t.border};">
+                  <div class="tf-kicker" style="color:${t.accent}">${t.en}</div>
+                  <div class="tf-h">${t.name}</div>
+                  <div class="tf-p" style="color:${t.muted}">${t.mood}</div>
+                </div>
+                <div class="tf-card" style="background:${t.card};border:1px solid ${t.border};">
+                  <div class="tf-bars">
+                    <span style="height:32%;background:${t.muted};opacity:.45"></span>
+                    <span style="height:58%;background:${t.accent}"></span>
+                    <span style="height:86%;background:${t.pos}"></span>
+                    <span style="height:48%;background:${t.accent};opacity:.7"></span>
+                    <span style="height:72%;background:${t.pos}"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="tf-sub" style="background:${t.subBg};color:#f8fafc">
+                示例字幕：<span style="color:${t.subHi}">关键词高亮</span> 效果
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <div>
+                <div class="card-title">${t.name}</div>
+                <div class="card-sub">theme: "${t.id}"</div>
+              </div>
+              <span class="badge">JSON</span>
+            </div>
+            <p class="card-desc">适用：${t.bestFor}</p>
+            <div class="swatches">${t.swatches.map(c => `<span class="swatch" title="${c}" style="background:${c}"></span>`).join("")}</div>
+            <div class="card-actions">
+              <button class="btn-sm" onclick="copyText('${t.id}','已复制 theme ID: ${t.id}')">复制 ID</button>
+              <button class="btn-sm" onclick="copyText('theme: ${t.id}（${t.name}，${t.mood}）','已复制导演字段')">复制指令</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderMotions(filter = "all") {
+      const grid = document.getElementById("motionGrid");
+      const list = filter === "all" ? motions : motions.filter(m => m.tags.includes(filter));
+      grid.innerHTML = list.map(m => `
+        <article class="card">
+          ${m.stage}
+          <div class="card-body">
+            <div class="card-top">
+              <div>
+                <div class="card-title">${m.name}</div>
+                <div class="card-sub">${m.id}</div>
+              </div>
+              <span class="badge">${m.fps} fps</span>
+            </div>
+            <p class="card-desc">${m.summary}</p>
+            <div class="swatches">${m.swatches.map(c => `<span class="swatch" title="${c}" style="background:${c}"></span>`).join("")}</div>
+            <div class="card-actions">
+              <button class="btn-sm" onclick="copyText('${m.id}','已复制 motionStyleId: ${m.id}')">复制 ID</button>
+              <button class="btn-sm" onclick="copyText('motionStyleId: ${m.id}（${m.name} / ${m.en}，${m.summary}）','已复制风格提示')">复制提示</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    let toastTimer;
+    function copyText(text, msg) {
+      navigator.clipboard?.writeText(text).catch(() => {});
+      const el = document.getElementById("toast");
+      el.textContent = msg || "已复制";
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    document.querySelectorAll(".chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderMotions(btn.dataset.filter);
+      });
+    });
+
+    renderThemes();
+    renderMotions();
+  </script>
+</body>
+</html>
